@@ -1890,6 +1890,7 @@ class PdfViewerBehaviorControlParams {
     this.pageImageCachingDelay = const Duration(milliseconds: kIsWeb ? 20 : 20),
     this.partialImageLoadingDelay = const Duration(milliseconds: kIsWeb ? 100 : 0),
     this.loadPageDimensionsOnDemand = false,
+    this.waitForPageDimensions = false,
   });
 
   /// How long to wait before loading the trailing pages after the initial page load.
@@ -1924,6 +1925,10 @@ class PdfViewerBehaviorControlParams {
   ///   off if you rely on `PdfTextSearcher` or document-wide text extraction.
   final bool loadPageDimensionsOnDemand;
 
+  /// With [loadPageDimensionsOnDemand], defer preview and crop requests until measurement succeeds.
+  /// Failed measurements use the image retry delays. Exhausting the initial page's retries reports load failure.
+  final bool waitForPageDimensions;
+
   /// Whether to enable low resolution page preview.
   final bool enableLowResolutionPagePreview;
 
@@ -1942,7 +1947,8 @@ class PdfViewerBehaviorControlParams {
         other.enableLowResolutionPagePreview == enableLowResolutionPagePreview &&
         other.pageImageCachingDelay == pageImageCachingDelay &&
         other.partialImageLoadingDelay == partialImageLoadingDelay &&
-        other.loadPageDimensionsOnDemand == loadPageDimensionsOnDemand;
+        other.loadPageDimensionsOnDemand == loadPageDimensionsOnDemand &&
+        other.waitForPageDimensions == waitForPageDimensions;
   }
 
   @override
@@ -1951,5 +1957,6 @@ class PdfViewerBehaviorControlParams {
       enableLowResolutionPagePreview.hashCode ^
       pageImageCachingDelay.hashCode ^
       partialImageLoadingDelay.hashCode ^
-      loadPageDimensionsOnDemand.hashCode;
+      loadPageDimensionsOnDemand.hashCode ^
+      waitForPageDimensions.hashCode;
 }
